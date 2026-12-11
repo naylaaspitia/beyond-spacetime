@@ -32,3 +32,7 @@ Please use [Issues](https://github.com/naylaaspitia/beyond-spacetime/issues) to 
 ## Rights and disclosure
 
 Project-specific code is MIT to the extent rights are held; own text and numerical data are CC BY 4.0 where applicable. The ZIP includes the original WarpAX MIT copyright and permission notice and other rights information. This is not an official WarpAX or university project. ChatGPT assisted extensively with mathematical formulation, code, numerical analysis, auditing and writing. Human verification remains incomplete. No personal social accounts or private correspondence are included.
+
+## Interactive data explorer
+
+[Static lab source](lab/index.html) — download the HTML and open it in a browser. Explore the 11,730 archived numerical minima in 10 parameter configurations and three radial resolutions; compare the four local benchmark cases and export selected points as CSV. No new simulation is run. [Space configuration and setup](lab/README.md). The lab is intended for a free static Hugging Face Space; a Space has not yet been created.
