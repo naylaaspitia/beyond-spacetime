@@ -1,5 +1,7 @@
 # Beyond Spacetime
 
+### General relativity · Computational physics · Null energy condition (NEC) · Fuchs shell · Warp metrics
+
 **Can an AI-assisted computational learning project produce reproducible results that survive expert criticism?**
 
 An exploratory numerical study of null-energy-condition (NEC) crossings in a regularized Fuchs shell. Project lead: Nayla Aspitia, independent researcher, Córdoba, Argentina ([ORCID](https://orcid.org/0009-0003-5212-1154)).
@@ -35,4 +37,8 @@ Project-specific code is MIT to the extent rights are held; own text and numeric
 
 ## Interactive data explorer
 
-[Static lab source](lab/index.html) — download the HTML and open it in a browser. Explore the 11,730 archived numerical minima in 10 parameter configurations and three radial resolutions; compare the four local benchmark cases and export selected points as CSV. No new simulation is run. [Space configuration and setup](lab/README.md). The lab is intended for a free static Hugging Face Space; a Space has not yet been created.
+[Static lab source](lab/index.html) — [download the standalone HTML](https://raw.githubusercontent.com/naylaaspitia/beyond-spacetime/main/lab/index.html) and open the saved file in a browser. Explore the 11,730 archived numerical minima in 10 parameter configurations and three radial resolutions; compare the four local benchmark cases and export selected points as CSV. No new simulation is run. [Space configuration and setup](lab/README.md). The lab is intended for a free static Hugging Face Space; a Space has not yet been created.
+
+## How to contribute a technical check
+
+Start with [the four review questions](https://github.com/naylaaspitia/beyond-spacetime/issues/1). A useful contribution can be as small as one reproducible discrepancy, a correction to an equation, a reference to existing work, or one independently checked tensor component. Include software versions and numerical tolerances where relevant. The English note and archive are the reference materials; the interactive explorer displays saved data only.
