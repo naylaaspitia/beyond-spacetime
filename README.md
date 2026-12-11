@@ -1,1 +1,34 @@
-# beyond-spacetime
+# Beyond Spacetime
+
+**Can an AI-assisted computational learning project produce reproducible results that survive expert criticism?**
+
+An exploratory numerical study of null-energy-condition (NEC) crossings in a regularized Fuchs shell. Project lead: Nayla Aspitia, independent researcher, Córdoba, Argentina ([ORCID](https://orcid.org/0009-0003-5212-1154)).
+
+> Work in progress — not peer-reviewed, not externally validated, not a demonstration of a physically realizable warp drive. The project lead is learning general relativity; extensive AI assistance and incomplete human verification are explicitly disclosed.
+
+## Read and reproduce
+
+- [English technical review note](TECHNICAL_NOTE.md) — methods, results, limitations and references.
+- [Complete reproducibility package](Beyond_Spacetime_open_review_v01.zip) — 33 files, including source code, seven historical notebooks, raw numerical outputs, benchmark CSV, figures, environment and license notices.
+- SHA-256 of ZIP: `66ea637f16478c48345cefb90a304989615d2ff52660a0aa504728c24c335fcb`.
+
+Extract the ZIP and follow its README. With Python 3.13, install `requirements_s46.txt`, verify `SHA256SUMS.txt`, and run `warpax_validacion_independiente_s46.py` from the extracted directory. The historical notebooks require WarpAX 1.6.1 and JAX 0.12.1. Keep the saved results separately before regenerating outputs.
+
+## Results worth checking
+
+| Numerical comparison | Result |
+| --- | --- |
+| Historical scalar NEC margins reproduced | 42; max discrepancy 1.714e-13 m⁻² |
+| Maximum local root error, tensor surrogate | 0.04203% |
+| Maximum local root error, direct scalar PCHIP | 0.07514% |
+| Final spatial check | 11,730 evaluations across 391 points, 10 parameter sets and three radial resolutions |
+
+The tensor approximation was more accurate in three of four retrospective held-out local cases. Direct scalar interpolation was much faster at query time. Spatial crossings were below the central local predictions; two of four were not fully contained in the initial windows. Radial discretization sensitivity was comparable to the prediction error. These observations concern one prescribed geometry and discretization, not proof of physical feasibility or a novel law.
+
+## Open technical review
+
+Please use [Issues](https://github.com/naylaaspitia/beyond-spacetime/issues) to report mathematical mistakes, reproduction failures, missing prior art, or alternative benchmarks. Please specify parameters, resolution, versions and observed versus expected behavior. A negative result or evidence of redundancy is welcome. No endorsement is sought.
+
+## Rights and disclosure
+
+Project-specific code is MIT to the extent rights are held; own text and numerical data are CC BY 4.0 where applicable. The ZIP includes the original WarpAX MIT copyright and permission notice and other rights information. This is not an official WarpAX or university project. ChatGPT assisted extensively with mathematical formulation, code, numerical analysis, auditing and writing. Human verification remains incomplete. No personal social accounts or private correspondence are included.
