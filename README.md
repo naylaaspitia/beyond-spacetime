@@ -37,7 +37,7 @@ Project-specific code is MIT to the extent rights are held; own text and numeric
 
 ## Interactive data explorer
 
-[Static lab source](lab/index.html) — [download the standalone HTML](https://raw.githubusercontent.com/naylaaspitia/beyond-spacetime/main/lab/index.html) and open the saved file in a browser. Explore the 11,730 archived numerical minima in 10 parameter configurations and three radial resolutions; compare the four local benchmark cases and export selected points as CSV. No new simulation is run. [Space configuration and setup](lab/README.md). The lab is intended for a free static Hugging Face Space; a Space has not yet been created.
+[Static lab source](lab/index.html) — [download the standalone HTML](https://raw.githubusercontent.com/naylaaspitia/beyond-spacetime/main/lab/index.html) and open the saved file in a browser. Explore the 11,730 archived numerical minima in 10 parameter configurations and three radial resolutions; compare the four local benchmark cases and export selected points as CSV. No new simulation is run. [Space configuration and setup](lab/README.md). [Open the interactive lab on Hugging Face](https://huggingface.co/spaces/BeyondSpacetime/beyond-spacetime-lab). The static Space was launched on 11 December 2026; the project lead confirmed the interface loads and displays the archived results.
 
 ## How to contribute a technical check
 
