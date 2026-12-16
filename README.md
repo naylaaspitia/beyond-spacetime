@@ -8,6 +8,12 @@ An exploratory numerical study of null-energy-condition (NEC) crossings in a reg
 
 > Work in progress — not peer-reviewed, not externally validated, not a demonstration of a physically realizable warp drive. The project lead is learning general relativity; extensive AI assistance and incomplete human verification are explicitly disclosed.
 
+## Open review · v0.5 RC1
+
+[Boundary sensitivity addendum](review/v0.5-rc1/README.md) · [Download code and data](review/v0.5-rc1/Beyond_Spacetime_v05_RC1.zip)
+
+Can an independent implementation reproduce the five sign changes and the two near-zero margins at r = 12.125 m? Please share your numerical tolerances and findings in [issue #1](https://github.com/naylaaspitia/beyond-spacetime/issues/1). The original v0.4 note and datasets remain available below.
+
 ## Read and reproduce
 
 - [English technical review note](TECHNICAL_NOTE.md) — methods, results, limitations and references.
