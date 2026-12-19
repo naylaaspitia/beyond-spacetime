@@ -1,5 +1,7 @@
 # Where does the first null-energy zero occur?
 
+**Cite version 1.1** — Aspitia, N. (2026). *Where does the first null-energy zero occur?* [Zenodo, DOI 10.5281/zenodo.25419889](https://doi.org/10.5281/zenodo.25419889). The deposit contains the revised PDF with its AI disclosure, the verification script and the counterexample data. The PDF below is the earlier review draft.
+
 Nayla Aspitia · Beyond Spacetime · 19 December 2026 · AI-assisted review draft
 
 [Read the three-page research note (PDF)](Beyond_Spacetime_Review.pdf)
