@@ -1,5 +1,7 @@
 # Beyond Spacetime
 
+**Working paper · 19 December 2026** — [Where does the first null-energy zero occur? (Zenodo, v1.1)](https://doi.org/10.5281/zenodo.25419889) · [Verification code and discussion](review/linear-shell-104/). AI-assisted, not peer reviewed.
+
 ### General relativity · Computational physics · Null energy condition (NEC) · Fuchs shell · Warp metrics
 
 **Can an AI-assisted computational learning project produce reproducible results that survive expert criticism?**
