@@ -1,8 +1,8 @@
 # Beyond Spacetime
 
-**Open review · 22 December 2026**  
+**Working paper · 22 December 2026 · [Zenodo DOI 10.5281/zenodo.25527246](https://doi.org/10.5281/zenodo.25527246)**  
 [Geometry and polarization ambiguity in a triangular gravitational-wave channel](review/triangular-channels-v1/)  
-[Paper](review/triangular-channels-v1/Beyond_Spacetime_Null_Channels_v1.pdf) · [Resumen en español](review/triangular-channels-v1/Beyond_Spacetime_Resumen_165_169.pdf) · [Download code, data and PDFs](https://raw.githubusercontent.com/naylaaspitia/beyond-spacetime/main/review/triangular-channels-v1/Beyond_Spacetime_Triangular_Channels_v1.zip) · [Report a replication or correction](https://github.com/naylaaspitia/beyond-spacetime/issues)
+[Paper](review/triangular-channels-v1/Beyond_Spacetime_Null_Channels_v1.pdf) · [Resumen en español](review/triangular-channels-v1/Beyond_Spacetime_Resumen_165_169.pdf) · [Download code, data and PDFs](https://raw.githubusercontent.com/naylaaspitia/beyond-spacetime/main/review/triangular-channels-v1/Beyond_Spacetime_Triangular_Channels_v1.zip) · [Report a replication or correction in issue #2](https://github.com/naylaaspitia/beyond-spacetime/issues/2)
 
 Can two different polarization mixtures produce the same low-frequency power when the triangle changes shape? This separate, AI-assisted study tests one channel using synthetic signals. Independent verification is welcome. No detection is claimed.
 
