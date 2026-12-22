@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,xcolor,booktabs}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{sea}{HTML}{006F65}
+\definecolor{ink}{HTML}{132F45}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Geometry and polarization ambiguity in a triangular gravitational-wave channel},pdfauthor={Nayla Aspitia}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{sea}\sffamily\footnotesize BEYOND SPACETIME\quad /\quad Methods}
+\fancyhead[R]{\color{sea}\sffamily\footnotesize Static optical links\quad $\cdot$\quad Public draft 1}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Nayla Aspitia\quad /\quad 21 December 2026\quad /\quad Not peer reviewed}
+\fancyfoot[R]{\sffamily\footnotesize\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section{#1}}
+\newcommand{\sh}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.105}
+\begin{document}
+{\color{ink}\LARGE\bfseries Geometry and polarization ambiguity in a triangular gravitational-wave channel\par}
+\smallskip
+{\large\sffamily\color{sea}Static optical links, minimum tensor response and scalar patterns\par}
+\medskip
+{\bfseries\href{https://orcid.org/0009-0003-5212-1154}{Nayla Aspitia}}\qquad Independent researcher, C\'ordoba, Argentina
+
+\sh{Abstract}
+For a static triangle we minimize the sky-averaged tensor response over all unit-norm combinations of its six one-way frequency measurements that cancel three ideal laser noises. At every positive frequency the minimum is positive for a noncollinear triangle. For fixed shape and $x=2\pi f(L_1L_2L_3)^{1/3}/c\to0$, we obtain
+\[
+ P_{\min}=\frac{x^6}{2016}\,\frac{16-8\cos A\cos B\cos C}{15}+O(x^8),
+\]
+where $A,B,C$ are the interior angles. In the normalized circulation, the leading breathing and longitudinal response patterns are orthogonal over a uniform sky exactly when the leading tensor power is $12\%$ above its equal-arm value at fixed geometric mean length. Yet even arbitrarily many triangle shapes cannot distinguish three incoherent isotropic spectral powers using only the leading auto-powers of that channel. We give a positive-frequency correction that restores rank in a three-shape example and quantify its poor conditioning. We also characterize exact tensor nulls for static networks and analyze a singular limit near a straight line. All results concern ideal transfer functions.
+
+\sh{How this relates to existing work}
+The one-way response and static time-delay combinations are standard \cite{cr,ha}. Direction-dependent cancellation for a chosen source \cite{tl} allows a different set of coefficients for each sky position. We fix the coefficients across the sky and optimize them at each frequency. The straight three-spacecraft SyZyGy configuration already has two gravitational-wave nulls \cite{syz}. Finite travel times can spoil the long-wavelength cancellation of a triangular detector \cite{vm}.
+
+Adams and Cornish \cite{ac} constructed a modified channel for small arm mismatches. Hartwig et al.\ \cite{ha} examined nonequilateral geometry and noise in specified bases. Averaged responses for individual polarizations in standard channels have been studied by Zhang et al.\ \cite{zh}. The equilateral $x^6/4032$ coefficient in a conventional calibrated channel is also known \cite{ak}. We study the constrained minimum for arbitrary fixed shape, the scalar inner product, the rank of the resulting power measurements and a joint frequency and shape limit.
+
+\sh{What the result can establish}
+The calculation uses no detector data. A residual alone cannot identify a new polarization or an additional dimension.
+
+\newpage
+\secname{Measurements and the optimization problem}
+Consider distinct stationary nodes in a flat background. For the link $a\to b$ let $L=|b-a|$, $d=(b-a)/L$, $m=(a+b)/2$ and $D=\exp(-\ii kL)$, where $k=2\pi f/c>0$. Node labels also denote positions. A plane wave has phase $\exp[\ii(2\pi ft-k n\cdot x)]$. Its complex symmetric strain $H$ obeys $Hn=0$ and $\tr H=0$. We use a received fractional-frequency response, up to a common overall sign \cite{ha},
+\begin{align}
+ z_{ab}&=\frac{\ii k}{2}(d^THd)\int_0^L e^{-\ii k(L-s+n\cdot(a+sd))}\,\dd s \label{eq:link}\\
+ &=\frac{d^THd}{2}\frac{e^{-\ii k n\cdot b}-D e^{-\ii k n\cdot a}}{1-n\cdot d}\nonumber\\
+ &=\frac{\ii kL}{2}e^{-\ii k(n\cdot m+L/2)}\sinc\!\left(\frac{kL(1-n\cdot d)}{2}\right)d^THd .\nonumber
+\end{align}
+Here $\sinc u=\sin(u)/u$ by continuity. The integral has no singularity at alignment. Light paths are straight and reciprocal, and delays commute.
+
+One scalar laser process $C_a$ per node adds $D C_a-C_b$ to this link. Write $B$ for the node-by-link matrix whose $ab$ column is $D e_a-e_b$, using node coordinate vectors $e_a$. Link weights $w$ act as $\sum w_{ab}z_{ab}$ and cancel these noises exactly if $Bw=0$. For a transverse orthonormal pair $p,q$ take $H_+=pp^T-qq^T$, $H_\times=pq^T+qp^T$. Define
+\begin{equation}
+ \|F\|_{\rm sky}^2=\frac{1}{4\pi}\int_{S^2}\sum_{P=+,\times}|F(n,H_P)|^2\,\dd\Omega,
+ \quad
+ P_{\min}=\min_{Bw=0,\,w^*w=1}\bigg\|\sum w_{ab}z_{ab}\bigg\|_{\rm sky}^2.
+ \label{eq:opt}
+\end{equation}
+This convention sums both polarizations. Unit Euclidean norm represents equal, independent secondary noise in the links. We allow arbitrary complex weights per frequency. No finite causal filter implementation is required by the minimization.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{geometry.pdf}\\[-1mm]
+\parbox{.94\linewidth}{\small\textbf{Figure 1.} Arrows define the positive cycle. In panel B the half-base $a$ sets the length unit. The height $ah$ and the frequency parameter $t$ shrink together.}
+\end{center}
+
+\newpage
+\secname{Which networks have exact nulls?}
+Group links by their \emph{oriented supporting line} $\ell$. Parallel distinct lines and the two orientations of the same line form different groups. In group $\ell$ let $V_\ell$ be the distinct endpoints and $c_\ell$ the number of connected components ignoring arrow directions. Only the given links are edges. A crossing does not add a node.
+
+\begin{theorem}\label{th:rank}
+At each $k>0$ the rank of the map from complex link weights to tensor responses on any open sky patch is
+\[
+ \sum_{\ell} (|V_\ell|-c_\ell).
+\]
+The kernel consists exactly of weights balancing each endpoint separately for each directed link tangent. Such weights also cancel the ideal laser noises.
+\end{theorem}
+
+\textbf{Proof.} Write $b_{vd}$ for the sum of weights of incoming links with tangent $d$ at vertex $v$ minus the sum of $D_e w_e$ on outgoing links with that same tangent. For $P_n=I-nn^T$, define $\Pi_n U=P_n U P_n-\tr(P_n U)P_n/2$. By \eqref{eq:link}, cancellation for both polarizations requires
+\begin{equation}
+ \sum_v e^{-\ii k n\cdot v}\Pi_n\!\left(\sum_d b_{vd}\frac{dd^T}{1-n\cdot d}\right)=0.
+ \label{eq:vertex}
+\end{equation}
+After clearing the finite set of distinct denominators, the coefficients are polynomials in $n$. The identity extends to the whole real sphere by real analyticity.
+
+We give the separation step explicitly, adapting the scalar argument in \cite[Lemma 3.7]{gmz}. Choose a unit $a$ parallel to no vertex difference and a perpendicular unit $b$ with distinct $b\cdot v$. Only finitely many choices on the perpendicular circle are forbidden. Substitute $n=a\cos u+b\sin u$. The cleared identity holds for complex $u$ by analyticity. At $u=-\ii s$, divide by the exponential for the smallest $b\cdot v$. All other exponentials now decay as $\exp[-k\,b\cdot(v-v_{\min})\sinh s]$ in modulus. Each polynomial coefficient is a Laurent polynomial in $e^s$. The first one must decay faster than any exponential, hence vanishes identically. Repeat and set $s=0$. Varying $a$ and using continuity separates every vertex polynomial.
+
+At one vertex approach $d$ along $n=d\cos\theta+u\sin\theta$ with $u\perp d$ unit. The term $\Pi_n(dd^T)/(1-n\cdot d)$ tends to $2uu^T-P_d$. Every other tangent term has a limit independent of $u$. Two orthogonal approaches therefore force $b_{vd}=0$. The converse follows from \eqref{eq:vertex}.
+
+On each oriented line multiply row $v$ of the balance matrix by $e^{-\ii k d\cdot v}$. Both endpoint entries then have the same phase and opposite signs. Column rescaling leaves the ordinary incidence matrix, proving the rank. Summing the balances over $d$ gives $-Bw=0$. \hfill$\square$
+
+\newpage
+\secname{A triangle with unequal arms}
+For three noncollinear nodes every oriented line carries one link. Theorem~\ref{th:rank} gives rank six. Thus \eqref{eq:opt} is strictly positive even if one restricts the sky to an open patch with positive weight. In the straight configuration the rank drops to four. For example, with $a,b,c$ in that order on a line,
+$z_{ac}=D_{bc}z_{ab}+z_{bc}$. Reversing direction gives the other relation. This recovers the geometry of \cite{syz}. Special frequencies may kill an unnormalized delay combination by annihilating its entire weight vector. Such a vector is excluded by \eqref{eq:opt}.
+
+\begin{theorem}\label{th:shape}
+Take any fixed nondegenerate triangle. Let $e_i=L_i d_i$ be its three successive oriented edge vectors, $g=(L_1L_2L_3)^{1/3}$, $x=kg$ and $A,B,C$ its angles. Then
+\begin{equation}
+ P_{\min}=\frac{x^6}{2016} F+O(x^8),\qquad
+ F=1+\frac{|\sum_i L_i^2 e_i|^2}{15g^6}
+   =\frac{16-8\cos A\cos B\cos C}{15}.
+ \label{eq:shape}
+\end{equation}
+For fixed $g$, the equilateral shape uniquely minimizes the leading coefficient. All right triangles give $F=16/15$. The upper endpoint $8/5$ is sharp and unattained.
+\end{theorem}
+
+\sh{A feasible combination}
+On edge $i$ denote the forward and reverse links by $z_i^+$ and $z_i^-$. For small nonzero $k$ use
+\begin{equation}
+ H_i=\frac{z_i^+-z_i^-}{1+D_i},\qquad
+ S_i=\frac{z_i^++z_i^-}{2(1-D_i)},\qquad W=-\sum_i H_i .
+ \label{eq:cycle}
+\end{equation}
+Here $H_i$ is an observable, distinct from the incident strain $H$. The laser part of $H_i$ is the difference of adjacent lasers. It telescopes in $W$. Multiplication by $\prod_i(1+D_i)$ clears the denominators of $W$. For the comparisons below we retain the norm of the unscaled coefficients.
+
+The squared link norm of $W$ tends to $3/2$ with error $O(k^2)$. The forward and reverse links differ only in their sinc factors in \eqref{eq:link}. The leading sinc difference is $(kL_i)^2(n\cdot d_i)/6$. Thus
+\begin{equation}
+ W=-\frac{\ii k^3}{24} T_{abc} H_{ab} n_c+O(k^4),
+ \qquad T=\sum_i e_i^{\otimes 3}.
+ \label{eq:cubic}
+\end{equation}
+Repeated Cartesian indices are summed. The calibrated vertex differences $M_i=S_i-S_{i-1}-(H_i+H_{i-1})/2$ cancel the lasers and sum to $W$. They are the usual unequal-arm Michelson combinations divided by $(1-D_i^2)(1-D_{i-1}^2)$ \cite[Eq.~2.24a]{ha}, up to indexing and sign. For equal arms $W/\sqrt{3}$ therefore has leading power $x^6/4032$, consistent with \cite[Eq.~3.42]{ak}.
+
+\newpage
+\secname{Proof of the minimum and the shape factor}
+\sh{Why frequency-dependent weights cannot improve the leading term}
+At zero frequency the node constraints become singular. Keep two rows of $B$ and replace the third by the sum of all three divided by $k$. The limiting third row is $-\ii L_i$ on both directions of edge $i$. It is independent of the two incidence rows. This gives a smooth three-dimensional kernel through $k=0$. Within it the antisymmetric weights form the single circulation direction. The symmetric weights $(s_i,s_i)$ satisfy $\sum L_i s_i=0$.
+
+Take a smooth orthonormal basis starting with normalized $W$ and two complementary directions. At zero, the latter span the symmetric weights. Their leading signals are of order $k$ and proportional to $H:\sum_i L_i s_i d_i d_i^T$. The three planar dyads are independent since a nonzero planar quadratic form cannot vanish on three distinct projective directions. This tensor has trace zero. It has positive sky power unless it vanishes, since testing both polarizations on the three coordinate axes detects every trace-free matrix.
+
+Consequently the complementary block of the response Gram matrix is $k^2 G+O(k^3)$ with $G>0$. Its coupling to the circulation starts at $O(k^5)$ because the order-$k^4$ integrand is odd under $n\mapsto-n$ after the polarization sum. The smallest eigenvalue is $O(k^6)$ by the trial vector $W$. Its Schur complement changes the normalized circulation power by at most $O(k^{10}/k^2)=O(k^8)$. The circulation power is even in $k$ by complex conjugation. This proves leading optimality at fixed shape.
+
+\sh{Sky integration}
+Let $U_{ab}=T_{abc}n_c$, $v_c=T_{aac}$ and $P=I-nn^T$. The polarization sum is $2\tr(UPUP)-\tr(UP)^2$. Inserting the isotropic even moments (sums over pairings divided by $(2j+1)!!$ for order $2j$) yields
+\begin{equation}
+ \av{\sum_P |U:H_P|^2}
+ =\frac4{21}\left(\norm{T}^2-\frac35|v|^2\right).
+ \label{eq:average}
+\end{equation}
+The brackets denote the normalized angular integral. In planar coordinates put $u_i=e_{ix}+\ii e_{iy}=L_i e^{\ii\theta_i}$. Direct expansion gives
+\[
+ \norm{T}^2-\tfrac34|v|^2=\tfrac14|\sum_i u_i^3|^2=\tfrac94 g^6,
+ \qquad v_x+\ii v_y=u_1u_2u_3\sum_i e^{-2\ii\theta_i}.
+\]
+Both identities use $\sum u_i=0$. Combining \eqref{eq:cubic}--\eqref{eq:average} and the link norm gives \eqref{eq:shape}. Indeed, $|\sum_i e^{-2\ii\theta_i}|^2=1-8\cos A\cos B\cos C$. Its magnitude before squaring is less than three for a triangle and tends to three along a flattening sequence with nonzero sides. The sum vanishes only when $\sum L_i^2 e_i=0$, which forces equal lengths by edge closure and noncollinearity. \hfill$\square$
+
+\newpage
+\secname{The singular limit near a straight line}
+Let the vertices be $a(-1,0,0)$, $a(0,h,0)$ and $a(1,0,0)$ in cyclic order, with $t=ka$. For fixed $h>0$, Theorem~\ref{th:shape} predicts a leading coefficient for $P_{\min}/t^6$ approaching $1/315$ as $h\downarrow0$. For every fixed small $t>0$ the exactly straight array admits perfect nulls. These statements become compatible once the order of the two limits is specified.
+
+\begin{theorem}\label{th:cross}
+For fixed $r>0$ put $h=rt$. Under \eqref{eq:opt}, as $t\downarrow0$,
+\begin{equation}
+ \frac{P_{\min}}{t^6}\longrightarrow \min\{E(r),O(r)\},\quad
+ E(r)=\frac{8r^2}{63}+\frac{16r^4}{15},\quad
+ O(r)=\frac{4r^2}{15(1+84r^2)} .
+ \label{eq:branches}
+\end{equation}
+The even branch is lower for $0<r<r_*$ and the odd one for $r>r_*$. The crossing $r_*=0.104802324659\ldots$ is the positive root of $7056r^4+924r^2-11=0$.
+\end{theorem}
+
+\textbf{Proof.} Reflect through $x=0$, interchanging vertices A and C. The unit link norm and the sky integral are invariant, so opposite parities are orthogonal in both. In the notation of Section 3, $W$ and $O_b=M_B$ are odd, while $E_b=M_A-M_C$ is even. The vectors $W,t O_b,t E_b$ have independent limits, as seen from their respective link patterns, proportional to
+\[
+ (-1,-1,-1,1,1,1),\quad (-1,1,0,-1,1,0),\quad (1,1,-1,1,1,-1).
+\]
+Forward links are ordered AB, BC, CA, then their reverses. Thus these span the constrained space for small $t>0$. Both $\norm{W}^2$ and $\norm{t E_b}^2$ tend to $3/2$ in link norm.
+
+For clarity, set $X_i=k L_i$, $\mu_i=n\cdot d_i$, $s_\pm=\sinc[X_i(1\mp\mu_i)/2]$ and $U_i=e^{-\ii k n\cdot m_i}d_i^T H d_i$. Substitution in \eqref{eq:cycle} gives the signal parts
+\[
+ S_i=\frac{X_i(s_++s_-)}{8\sin(X_i/2)}U_i,\qquad
+ H_i=\frac{\ii X_i(s_+-s_-)}{4\cos(X_i/2)}U_i .
+\]
+With $O_b=S_2-S_1-(H_1+H_2)/2$ and $E_b=S_1+S_2-2S_3+(H_2-H_1)/2$, the Taylor expansions for fixed $r$ are
+\begin{align}
+ W&=\ii t^3 n_xH_{xx}/4+O(t^4),\nonumber\\
+ O_b&=t(-2rH_{xy}-\ii n_x H_{xx}/2)+O(t^2),\label{eq:expand}\\
+ E_b&=t^2\big[r^2(H_{yy}-H_{xx})+\ii r(n_x H_{xy}-n_yH_{xx}/2)\big]+O(t^3).\nonumber
+\end{align}
+In particular, the $r$-independent quadratic terms cancel in $E_b$.
+
+\newpage
+\secname{Branch selection and link noise}
+The sky powers of $n_xH_{xx}$, $H_{xy}$, $H_{yy}-H_{xx}$ and $n_xH_{xy}-n_y H_{xx}/2$ in \eqref{eq:expand} are $8/105$, $2/5$, $8/5$ and $4/21$, respectively. These follow by the same polarization sum as in Section 4. Terms of opposite parity under $n\mapsto-n$ have zero cross integral. Dividing the power of $tE_b$ by its limiting link norm squared gives $E(r)$.
+
+Within the odd plane, $t O_b$ has signal norm of order $t^2$ with nonzero coefficient, whereas $W$ has order $t^3$. Independence of the limiting link vectors bounds the coefficients of a unit vector in this basis. To reach signal norm $O(t^3)$ the coefficient on $t O_b$ must therefore be $O(t)$. Up to scale it suffices to consider $W+t^2 z O_b$ for bounded complex $z$. Its limiting power divided by $t^6$ and by the link norm squared is
+\[
+ \frac{2}{3}\left(\frac{|1-2z|^2}{210}+\frac85 r^2 |z|^2\right).
+\]
+The minimum occurs at $z=[2(1+84r^2)]^{-1}$, giving $O(r)$. Equating the branches proves Theorem~\ref{th:cross}. \hfill$\square$
+
+\begin{center}
+\includegraphics[width=\linewidth]{branches.pdf}\\[-1mm]
+\parbox{.98\linewidth}{\small\textbf{Figure 2.} A. Limiting powers and numerical minima over all laser-free weights. B. Leading minima for diagonal noise costs in the two limiting directions. The odd cost is fixed at one. Colors in B distinguish costs.}
+\end{center}
+
+\sh{Changing the normalization}
+Suppose $w^*N(t)w=1$ with $N(t)\to N_0>0$. For fixed shape the leading power in \eqref{eq:shape} is divided by the cost of the limiting unit circulation. In the joint limit let $U$ have columns given by the limiting unit directions of $tE_b,W$. After optimizing the $O(t)$ correction along $tO_b$, the limiting quotient uses the matrix pair
+\[
+ \big(\operatorname{diag}(E(r),O(r)),\ U^* N_0 U\big).
+\]
+Indeed, the correction vanishes in link norm and affects only the odd signal. With diagonal costs $\nu_E,\nu_O$ the crossing exists precisely when $\nu_E/\nu_O>10/21$, because $E/O$ increases from $10/21$ to infinity. A nonzero off-diagonal cost prevents a repeated generalized eigenvalue for $r>0$.
+
+\newpage
+\secname{A link to scalar polarization patterns}
+Keep the same normalized circulation $W/\norm{W}$, using the norm of its link coefficients. In this section only, substitute two hypothetical scalar metric templates in \eqref{eq:link}. We take $H_{\rm B}=I-nn^T$ (breathing) and $H_{\rm L}=nn^T$ (longitudinal) in a synchronous frame, with propagation speed $c$ \cite{ak,zh}. We impose no field equations connecting their amplitudes. The response functions $f_{\rm B}, f_{\rm L}$ depend on sky direction. Define their Gram matrix and one shape parameter by
+\[
+ G_{ij}=\av{\overline{f_i} f_j},\qquad Q=|v|^2/g^6=1-8\cos A\cos B\cos C.
+\]
+Here the sky average is uniform, $v_c=T_{aac}$ as in Section 4, and $0\le Q<9$.
+
+\begin{theorem}\label{th:scalar}
+For fixed nondegenerate shape, in the order $({\rm B},{\rm L})$,
+\begin{equation}
+ G=\frac{x^6}{6720}\left[
+ \begin{pmatrix} 1+13Q/27 & -1+5Q/9\\
+                 -1+5Q/9 & 1+Q\end{pmatrix}+O(x^2)\right].
+ \label{eq:scalar}
+\end{equation}
+The leading matrix has rank two except at equal arms. Its cross term vanishes exactly at $Q=9/5$, equivalently $F=28/25$ in \eqref{eq:shape}. For an isosceles triangle with angle $\alpha$ between the equal sides this occurs at
+\[
+ \alpha_0=\arccos\!\left(\frac{1-3/\sqrt{5}}{2}\right)=99.8355218679\ldots{}^\circ.
+\]
+There is a locally unique angle $\alpha(x)=\alpha_0+O(x^2)$ at which the exact cross term vanishes for sufficiently small positive $x$.
+\end{theorem}
+
+\textbf{Proof.} Let $V=v\cdot n$ and $J=T_{abc}n_a n_b n_c$. The contractions in \eqref{eq:cubic} are $V-J$ and $J$. Angular moments give
+\[
+ \av{V^2}=|v|^2/3,\qquad \av{VJ}=|v|^2/5,\qquad
+ \av{J^2}=(6\norm{T}^2+9|v|^2)/105.
+\]
+Using $4\norm{T}^2=9g^6+3|v|^2$ and $24^2\cdot 3/2=864$ gives the displayed coefficients. The response of $W$ at $-n$ is the complex conjugate of that at $n$ for either template, by the sinc difference in Section 5. The average is thus real and even in $x$. The determinant of the displayed leading matrix is $14Q(15+Q)/81$.
+
+For the isosceles family $Q=(1-2\cos\alpha)^2$. Only one root of $Q=9/5$ lies in $0<\alpha<\pi$. The scaled cross term $6720G_{\rm BL}/x^6$ extends analytically near $(0,\alpha_0)$ by the link series, and its angle derivative there is nonzero. The implicit function theorem proves the last statement. \hfill$\square$
+
+\newpage
+\secname{What zero overlap means}
+The normalized inner product $\rho=G_{\rm BL}/\sqrt{G_{\rm BB}G_{\rm LL}}$ compares two angular response patterns. At equal arms $\rho\to -1$ and the leading patterns coincide up to sign. At $Q=9/5$ the leading inner product is zero. The two diagonal coefficients in \eqref{eq:scalar} are then $28/15$ and $14/5$. Both templates still give a response.
+
+\begin{center}
+\includegraphics[width=\linewidth]{scalars.pdf}\\[-1mm]
+\parbox{.98\linewidth}{\small\textbf{Figure 3.} A. Limiting overlap for a fixed isosceles shape. B. Numerical roots for a uniform sky and for the angular weight $1+(3n_z^2-1)/2$ with $z$ normal to the triangle. Lines join computed values.}
+\end{center}
+
+\sh{A geometric comparison}
+At fixed $g$ and unit link norm, the leading minimum tensor power at this scalar zero is exactly $12\%$ above the equilateral value, since $F=1+Q/15$. This relates two properties of one channel. It does not quantify detection probability. In particular, one measurement in a single direction cannot determine two unknown scalar amplitudes. Even for an isotropic incoherent mixture a single auto-power supplies only one equation for two unknown powers.
+
+\sh{Checks and a change of sky weight}
+We evaluated the exact circulation using
+\[
+ \sinc[X(1-\mu)/2]-\sinc[X(1+\mu)/2]
+ =2\int_0^1 \sin(Xs/2)\sin(X\mu s/2)\,\dd s
+\]
+to avoid cancellation. Direct six-link evaluation agreed within $4\times10^{-11}$ in relative two-pattern norm at the tested $x\ge .01$. At $x=10^{-4}$ the largest absolute entry error in $6720G/x^6$ against the leading matrix was below $10^{-7}$ on 50 random triangles.
+
+For $x=.01$ the uniform-sky root was $99.83511^\circ$ on three angular grids. The weighted example gave $96.45170^\circ$. Only the angular average was changed, keeping the definition of $W$ fixed. The link metric and the sky weight enter different parts of the calculation. No optimality claim for $W$ under this altered weight is required.
+
+\newpage
+\secname{A power ambiguity and its first correction}
+Suppose each configuration measures only the auto-power of the normalized $W$ at one common frequency. The signal is isotropic. Its components are mutually incoherent, with equal power per tensor polarization and no vector modes. Take the instrumental contribution as known. Write $R=(R_{\rm T},R_{\rm B},R_{\rm L})$ for the row of tensor-sum and individual scalar responses multiplied by $6720/x^6$. Thus three nonnegative spectral powers $p$ give the scaled expectation $Rp$. This setup omits the inter-detector correlations used in network forecasts \cite{hu}.
+
+\begin{theorem}\label{th:mixture}
+For any number of fixed shapes, the leading rows have rank at most two. For three isosceles triangles with side lengths $(s,s,s^{-2})$ in units of $g$, choose $s=1,2^{1/6},(2/3)^{1/6}$ in this order. Their exact rows form a matrix $M(x)$ satisfying
+\begin{equation}
+ \det M(x)=\frac{7\sqrt[3]{2}\,(5105\sqrt[3]{9}-5577)}{6298560}\,x^2+O(x^4).
+ \label{eq:det}
+\end{equation}
+In particular, the exact matrix is invertible for sufficiently small positive $x$.
+\end{theorem}
+
+\textbf{Proof.} Equations \eqref{eq:shape} and \eqref{eq:scalar} give the leading row
+\[
+ R^0=\big(\tfrac{10}3(1+Q/15),\,1+13Q/27,\,1+Q\big),
+ \qquad R^0_{\rm T}-6R^0_{\rm B}+\tfrac83 R^0_{\rm L}=0.
+\]
+Thus $p=(1,0,8/3)^T$ and $p'=(0,6,0)^T$ predict identical leading powers.
+
+Work with $g=1$. Set $u_i=n\cdot e_i$, $b_i=(4L_i^2-u_i^2)/40$ and let $m_i$ be the midpoint of edge $i$. In the series for $W$ each term $u_i e_i e_i^T$ in the cubic tensor contraction acquires the factor $e^{-\ii x n\cdot m_i}(1+x^2 b_i+O(x^4))$ by the sinc and cosine series. The inverse squared link norm has relative correction $-x^2\sum_i L_i^2/12$, which multiplies a zero leading contrast. Put
+\[
+ K_{ij}=2(e_i\cdot e_j-u_i u_j)^2-7(L_i^2-u_i^2)(L_j^2-u_j^2)+\tfrac83 u_i^2 u_j^2.
+\]
+This is the tensor sum minus six breathing products plus $8/3$ longitudinal products. For $R(p-p')=x^2 C(s)+O(x^4)$, isotropic moments yield
+\begin{align*}
+ C(s)&=\tfrac{70}9\sum_{i,j}\av{u_i u_j K_{ij}\left[b_i+b_j-\tfrac12(n\cdot(m_i-m_j))^2\right]}\\
+ &=\frac{-1856s^{18}+5664s^{12}-3128s^6+307}{4860s^{16}} .
+\end{align*}
+The base is $s^{-2}$ and the height is $\sqrt{s^2-1/(4s^4)}$. The three $Q$ values are $0,1/4,1/4$. Replace column one by the contrast. The leading determinant coefficient is $7[C((2/3)^{1/6})-C(2^{1/6})]/54$, giving \eqref{eq:det}. \hfill$\square$
+
+\newpage
+\secname{Numerical checks and sensitivity to errors}
+We integrated both polarizations using $m$ Gauss--Legendre nodes in $\cos\theta$ and $2m$ equally spaced azimuths. The main calculation uses $m=14$, the sinc transfer in \eqref{eq:link} and a singular value decomposition of the response restricted to $\ker B$. The reported minimum is the square of the least singular value. Forming the full Gram matrix first would lose accuracy close to a null. All results are simulated.
+
+\sh{Fixed-shape test}
+For each side ratio we rescaled to $g=1$. The last column gives the leading law, which applies to a fixed shape as $x\to0$. Values are rounded.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Side ratio & $2016P_{\min}/x^6$ at $x=.01$ & at $x=.001$ & $F$\\
+\midrule
+$1:1:1$ & 0.999991 & 1.000000 & 1.000000\\
+$3:4:5$ & 1.066664 & 1.066667 & 1.066667\\
+$5:12:13$ & 1.066666 & 1.066667 & 1.066667\\
+$2:3:4$ & 1.146879 & 1.146875 & 1.146875\\
+$1:1:1.99$ & 1.584067 & 1.584145 & 1.584146\\
+$1:1:1.999999$ & 0.914318 & 1.588089 & 1.599998\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 160 Gaussian point triples at $x=.01$ ($m=12$, seed 165), the median absolute relative discrepancy from \eqref{eq:shape} was $8.11\times10^{-6}$ and the largest was $12.93\%$. The worst case was nearly straight. This discrepancy motivated the joint limit. No case was deleted.
+
+\sh{Location of the transition}
+For each $t$ we numerically equated the response powers in the two symmetry sectors. The full constrained optimization and the smaller branch agreed to within $3\times10^{-9}$ in relative power on 55 tests.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$t$ & 0.100 & 0.030 & 0.010 & 0.003 & 0.001\\
+\midrule
+Crossing $h/t$ & .10528127 & .10484534 & .10480710 & .10480275 & .10480237\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate calculation with 60 decimal digits used endpoint differences and the three calibrated Michelson vectors on $m=8,12$ grids. At $t=10^{-6}$ and $r=.05,.20$, relative differences from the limiting formula were below $5\times10^{-13}$ on both grids. Working precision does not bound angular quadrature error. Exact symbolic moment and series checks are included.
+
+\sh{Geometry and noise controls}
+All 152 numerical rank checks on 38 directed networks at four wavenumbers agreed with Theorem~\ref{th:rank} at a relative cutoff of $10^{-10}$. The smallest retained relative singular value exceeded $10^{-5}$. Five example noise matrices at five heights gave relative deviations below $7\times10^{-7}$ at $t=.001$. 
+
+\newpage
+\secname{Interpretation and scope}
+\sh{How small a difference matters?}
+At $x=.01$ the three shapes in Theorem~\ref{th:mixture} give fractional differences $(Rp/Rp'-1)$ of $3.385$, $0.896$ and $1.706$ parts per million. For each row the two prediction intervals overlap if each prediction can deviate by $2$ parts per million in either direction. This follows from $|Rp-Rp'|/(Rp+Rp')<2\times10^{-6}$. It describes a bounded error example. Actual instrumental errors and detection thresholds remain to be modeled.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Equal side $s$ & Scaled $Rp$ & Scaled $Rp'$ & Gap in ppm\\
+\midrule
+$1$ & 5.999948087 & 5.999927778 & 3.385\\
+$2^{1/6}$ & 6.722186424 & 6.722180400 & 0.896\\
+$(2/3)^{1/6}$ & 6.722187789 & 6.722176319 & 1.706\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scale factor $6720/x^6$ is already included in $R$. Here ppm denotes parts per million relative to $Rp'$. These two power vectors are a mathematical example with freely chosen nonnegative entries. Their physical realization would depend on a theory of the sources.
+
+The two larger singular values of $M$ have nonzero limits, so \eqref{eq:det} implies a condition number growing like $x^{-2}$. For the chosen units $\kappa_2(M)\simeq1.11\times10^7$ at $x=.01$. A 60-digit endpoint calculation on two grids at $x=10^{-6}$ reproduced the leading determinant coefficient with a relative discrepancy below $2\times10^{-13}$.
+
+\sh{Which measurements are covered?}
+Outside straight-line redundancies, no nonzero fixed weight vector kills every incident tensor plane wave. Direction-dependent null streams and approximate noise monitors remain available.
+
+The fixed-scale comparison concerns only the minimized tensor response. The scalar and mixture results use the specified circulation wherever its denominators are nonzero. Other combinations and cross-correlations can provide different information.
+
+Realistic extensions would need time-varying, nonreciprocal delays, optical and test-mass noise spectra, and a stated implementation class for the filters. In particular, the positive-definite limiting metric assumption does not cover every possible low-frequency noise spectrum. No bound on astrophysical source amplitudes follows from this calculation.
+
+\sh{Reproduction and disclosure}
+The \href{https://github.com/naylaaspitia/beyond-spacetime/tree/main/review/triangular-channels-v1}{public repository} includes derivations, numerical scripts, unfiltered tables, figure sources, and the manuscript source. Run \texttt{python run.py} from \texttt{reproduce/}. The algebra and numerical checks use no external data. ChatGPT generated the proposed derivations, code, figures and manuscript in a research project directed by Nayla Aspitia. Independent human verification and a broader priority review remain pending.
+
+\newpage
+\secname{Conventions and checks for replication}
+\sh{How to compare normalizations}
+Our weights act on fractional-frequency links. The tensor response sums two unit strain amplitudes in power. With equal arms the calibration from Section 3 gives the conventional $W/\sqrt3$ power $x^6/4032$ to leading order. Our squared link norm for this channel approaches $1/2$. Restoring unit link norm doubles the coefficient. Likewise the scalar powers in \eqref{eq:scalar} at $Q=0$ give $x^6/13440$ under the conventional normalization, in agreement with \cite[Eq.~3.42]{ak}. Using $\sqrt2\,nn^T$ for the longitudinal template would double its power and rescale the coefficients of the mixture identity. The zero of the scalar cross term would be unchanged.
+\sh{Reproducing the most sensitive comparison}
+For each of the three shapes use the same $g$ and the same sky measure. Form the three response columns for the fixed normalized circulation. The first column is the sum of the two tensor powers. The other two use the separate scalar powers. Compare $\det M/x^2$ to $0.00705973045509\ldots$. At very small $x$ the determinant is sensitive to rounding. The high-precision implementation uses the endpoints of the links, whereas the standard calculation uses sinc functions. The exact angular polynomial calculation can be checked in \texttt{mixture.py}.
+
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{cr} N. J. Cornish and L. J. Rubbo, \emph{The LISA response function}, \arx{gr-qc/0209011}.
+\bibitem{ha} O. Hartwig, M. Lilley, M. Muratore and M. Pieroni, \emph{Stochastic gravitational wave background reconstruction for a non-equilateral and unequal-noise LISA constellation}, \arx{2303.15929}, Eqs. (2.8)--(2.14), (2.24).
+\bibitem{tl} M. Tinto and S. L. Larson, \emph{The LISA time-delay interferometry zero-signal solution. I. Geometrical properties}, \arx{gr-qc/0405147}.
+\bibitem{syz} F. B. Estabrook, J. W. Armstrong, M. Tinto and W. Folkner, \emph{SyZyGy: A straight interferometric spacecraft system for gravity wave observations}, \arx{gr-qc/0306071}.
+\bibitem{vm} A. Virtuoso and E. Milotti, \emph{Beyond the long wavelength approximation: Next-generation gravitational-wave detectors and frequency-dependent antenna patterns}, \arx{2412.01693}, Sec. IV.
+\bibitem{ac} M. R. Adams and N. J. Cornish, \emph{Discriminating between a stochastic gravitational wave background and instrument noise}, \arx{1002.1291}, Sec. V.
+\bibitem{ak} S. Akama et al., \emph{Testing gravitational wave polarizations with LISA}, \arx{2603.03165}, Eq. (3.42).
+\bibitem{zh} C. Zhang et al., \emph{Frequency response of time-delay interferometry for space-based gravitational wave antennas}, \arx{1906.10901}.
+\bibitem{hu} Y. Hu, P.-P. Wang, Y.-J. Tan and C.-G. Shao, \emph{Testing the polarization of gravitational wave background with LISA-TianQin network}, \arx{2209.07049}.
+\bibitem{gmz} N. Goloshchapova, M. Malamud and V. Zastavnyi, \emph{Radial positive definite functions and spectral theory of the Schr\"odinger operators with point interactions}, \arx{1701.06436}, Lemma 3.7.
+\end{thebibliography}
+\endgroup
+\end{document}

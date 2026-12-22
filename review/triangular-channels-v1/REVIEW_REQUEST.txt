@@ -1,0 +1,11 @@
+Can different gravitational-wave polarization mixtures give the same low-frequency power in every static triangle?
+
+I am sharing a technical draft for critical review. It considers a static triangle with six one-way frequency links and a laser-noise-free combination. I would especially appreciate a check of Sections 7–9.
+
+For the normalized circulation, the leading sky-averaged responses in my conventions obey R_T − 6 R_B + (8/3) R_L = 0 for every fixed nondegenerate triangle. Here the tensor response sums plus and cross. The breathing and longitudinal templates are I − nnᵀ and nnᵀ. This relation gives two nonnegative spectra with identical leading auto-powers. The draft also gives a three-shape example where the next term restores rank, with poor conditioning.
+
+Could someone check the first nonzero determinant coefficient in Eq. (11) using a separate link-response calculation? I would also welcome references giving the same relation in a different time-delay basis or normalization.
+
+The work uses analytic calculations and synthetic responses. It makes no claim of observing a new polarization or an additional dimension. ChatGPT generated the proposed derivations, code and manuscript under my direction. Independent human verification is pending.
+
+Nayla Aspitia
